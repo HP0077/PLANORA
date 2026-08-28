@@ -16,6 +16,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import pytest
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import override_settings
 from rest_framework.test import APIClient
@@ -28,6 +29,11 @@ UNTHROTTLED = {
     'DEFAULT_THROTTLE_CLASSES': (),
     'DEFAULT_THROTTLE_RATES': {},
 }
+
+pytestmark = pytest.mark.skipif(
+    'postgresql' not in settings.DATABASES['default']['ENGINE'],
+    reason='PostgreSQL benchmark requires a PostgreSQL database backend.',
+)
 
 
 def _ci_95(values):
