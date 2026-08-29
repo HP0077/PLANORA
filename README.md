@@ -1,67 +1,70 @@
-# 🤖 Planora — AI-Powered Event Orchestration Platform
+# Planora — Event Orchestration Platform with LLM-Assisted Features
 
-An intelligent event management platform that integrates task tracking, real-time collaboration, and AI-powered decision support using Large Language Models (LLMs).
+A full-stack event management platform that unifies task tracking, budget management, real-time collaboration, and rule-based risk scoring around a single relational schema, with LLM-assisted chat support using Groq (cloud) and Ollama (local fallback).
 
----
-
-## 🚀 Overview
-
-Planora is a full-stack application designed to help event managers efficiently plan, manage, and execute events from a unified platform.
-
-It combines real-time system capabilities with an AI-powered chatbot that delivers context-aware insights, recommendations, and automation using live event data.
+This repository also contains the benchmark suite and raw results supporting the accompanying paper, "Planora: Evaluating Database Concurrency and Deterministic LLM Context Assembly in a Unified Event Management Architecture" (see `backend/benchmarks/`).
 
 ---
 
-## ✨ Key Features
+## Overview
 
-- 🤖 AI Chatbot for event-related queries and decision support  
-- 📋 Task Management & Scheduling  
-- 💬 Real-time Communication using WebSockets  
-- 📊 Event Analytics & Insights  
-- 🧠 AI-powered capabilities:
-  - Task suggestions  
-  - Event summaries  
-  - Risk mitigation guidance  
-  - Automated communication drafts  
-- 🔄 Dual LLM Integration (Groq + Ollama fallback)
+Planora links events, tasks, budgets, and communication to a single Event entity in the database, so an LLM prompt builder can assemble cross-domain context (tasks, budget, activity) through deterministic SQL joins rather than separate API calls to disconnected tools.
 
 ---
 
-## 🏗️ System Architecture / Workflow
+## Key Features
 
-User → React Frontend → Django Backend (ASGI + Channels) →  
-Context Processing → LLM (Groq / Ollama) → Response → UI
-
----
-
-## 🛠️ Tech Stack
-
-### 🔹 Backend
-- Django 5, Django REST Framework  
-- Channels (ASGI) + Daphne  
-
-### 🔹 Frontend
-- React 18, Vite, Tailwind CSS  
-
-### 🔹 Database
-- SQLite (local development)  
-- PostgreSQL (production)  
-
-### 🔹 Real-Time
-- WebSockets (Django Channels)  
-
-### 🔹 AI / LLM
-- Groq API (cloud LLM)  
-- Ollama (local fallback, LLaMA3)  
+- Chat interface backed by an LLM (Groq primary, Ollama local fallback) for event-related queries, using live event data as context
+- Task management & scheduling
+- Real-time communication via WebSockets (Django Channels)
+- Event analytics
+- Rule-based risk scoring across four weighted factors (task overdue rate, budget overrun, activity recency, configuration completeness) — a deterministic heuristic, not a trained model
+- Dual-provider LLM routing (Groq → Ollama fallback) for availability
 
 ---
 
-## 🤖 AI System Design
+## System Architecture / Workflow
 
-- Event-aware chatbot using live task and event data  
-- Context-aware prompt construction for relevant responses  
-- Dual LLM routing for reliability and fault tolerance  
-- Supports multi-turn conversations with context retention  
+User → React Frontend → Django Backend (ASGI + Channels) →
+Context Assembly (SQL joins) → LLM (Groq / Ollama) → Response → UI
+
+---
+
+## Tech Stack
+
+### Backend
+- Django 5, Django REST Framework
+- Channels (ASGI) + Daphne
+
+### Frontend
+- React 18, Vite, Tailwind CSS
+
+### Database
+- SQLite (local development)
+- PostgreSQL (production; see benchmark results below for why)
+
+### Real-Time
+- WebSockets (Django Channels)
+
+### AI / LLM
+- Groq API (cloud LLM)
+- Ollama (local fallback, LLaMA 3)
+
+---
+
+## AI System Design
+
+- Chat interface using live task and event data as context, assembled via SQL joins rather than embedding-based retrieval
+- Dual-provider routing (Groq primary, Ollama fallback) tested for failover correctness
+- Multi-turn conversation history retained across a session
+
+Note: response quality (relevance, factual accuracy, hallucination rate) has not been formally evaluated — see the accompanying paper's "What We Did Not Evaluate" section (Section 6) for details and planned future work.
+
+---
+
+## Benchmarks
+
+Raw benchmark output supporting the accompanying paper is in `backend/benchmarks/results/`. Scripts to reproduce these results are in `backend/benchmarks/` (see `run_all.py`).
 
 ---
 
