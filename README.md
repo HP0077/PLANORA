@@ -2,7 +2,7 @@
 
 An all-in-one platform for planning and running events: tasks, real-time team chat, budget tracking, certificates and analytics in one place, with an AI assistant that answers from the event's **live data** and keeps working when the cloud LLM fails.
 
-> Third-year team project · Django · React · PostgreSQL · Redis · Celery · WebSockets · Groq (Llama 3.3 70B) · Ollama · Docker
+> Django · React · PostgreSQL · Redis · Celery · WebSockets · Groq (Llama 3.3 70B) · Ollama · Docker
 
 ---
 
@@ -248,9 +248,3 @@ cd frontend && npx vitest run       # frontend tests
 - **Streaming AI responses** over the existing WebSocket layer
 - **AI evaluation set:** measure groundedness and task-suggestion quality
 - **Learned risk weights** to replace hand-set heuristics
-
----
-
-## 👥 Team
-
-Third-year team project. *(Add team members and roles here.)*
