@@ -248,3 +248,11 @@ cd frontend && npx vitest run       # frontend tests
 - **Streaming AI responses** over the existing WebSocket layer
 - **AI evaluation set:** measure groundedness and task-suggestion quality
 - **Learned risk weights** to replace hand-set heuristics
+
+
+## Author
+
+Designed and built by **Huzaifa Pathan**: architecture, backend, frontend, AI assistant, Docker & CI.
+
+Submitted as a third-year college group project (team of 4) at K.C. College of Engineering & Management Studies & Research.
+Group members: Kaustubh Palav, Yash Palav, Apurva Patel
